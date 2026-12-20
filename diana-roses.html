@@ -28,17 +28,18 @@
   @media (prefers-reduced-motion:reduce){.sway,.fly{animation:none}}
   #message{width:min(760px,calc(100vw - 32px));margin:0 auto}
   #message p{max-width:none}
+  @media (max-width:600px){body{padding-top:90px}}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" viewBox="-30 -30 60 60" style="position:fixed;top:14px;right:4vw;width:clamp(44px,7vw,80px);height:auto;filter:drop-shadow(0 0 14px #fdf6d0aa)"><circle r="28" fill="#fdf6d0"/></svg>
 <main id="card">
   <h1 id="title"></h1>
-  <svg viewBox="0 0 400 440" role="img" aria-label="Red rose garden">
+  <svg viewBox="0 0 400 440" role="img" aria-label="Pink rose garden">
     <defs>
       <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cc47a"/><stop offset="1" stop-color="#2f6b45"/></linearGradient>
       <radialGradient id="bell" cx=".4" cy=".35" r=".8"><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#d5e8c6"/></radialGradient>
     </defs>
-    <circle class="later" cx="340" cy="0" r="28" fill="#fdf6d0"/>
     <g id="stems"></g>
     <g id="leaves" class="later" style="animation-delay:1s" fill="#4f8a5e"></g>
     <g id="roses"></g>
@@ -49,7 +50,7 @@
 </main>
 <script>
 // ===== PALITAN MO ITO =====
-const TITLE = "To Diana Rose";
+const TITLE = "A little something for you";
 const MESSAGE = [
   " ",
   " ",
@@ -75,13 +76,13 @@ stems.forEach(([bx,cx,cy,ex,ey], i) => {
   const g = document.createElementNS(NS, "g");
   g.setAttribute("class", "bloom");
   g.style.animationDelay = (1.1 + i*.2) + "s";
-  [[40,22,5,"#8f0f24"],[25,19,5,"#b8132f"],[12,13,4,"#dc2440"]].forEach(([d,r,n,c], ring) => {
+  [[40,22,5,"#c94f7c"],[25,19,5,"#e6749c"],[12,13,4,"#f59ab8"]].forEach(([d,r,n,c], ring) => {
     for (let p = 0; p < n; p++) {
       const t = p/n*Math.PI*2 + ring*.7 + i;
-      g.innerHTML += `<circle cx="${Math.cos(t)*d*.55}" cy="${Math.sin(t)*d*.55}" r="${r}" fill="${c}" stroke="#5c0716" stroke-width="1.5"/>`;
+      g.innerHTML += `<circle cx="${Math.cos(t)*d*.55}" cy="${Math.sin(t)*d*.55}" r="${r}" fill="${c}" stroke="#9c3159" stroke-width="1.5"/>`;
     }
   });
-  g.innerHTML += `<circle r="10" fill="#a80f29"/><path d="M-6 1C-5-8 8-7 6 2S-4 7-2 0 3-2 2 1" fill="none" stroke="#ff7b8c" stroke-width="2"/>`;
+  g.innerHTML += `<circle r="10" fill="#d9608a"/><path d="M-6 1C-5-8 8-7 6 2S-4 7-2 0 3-2 2 1" fill="none" stroke="#ffd6e4" stroke-width="2"/>`;
   spot.appendChild(g);
 });
 // leaves rising from the ground
